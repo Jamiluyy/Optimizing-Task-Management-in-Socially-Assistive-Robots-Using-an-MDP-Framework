@@ -1,0 +1,11 @@
+function P = pcalcSAR3(gamma,v,Td1,Td2,Td3,Tg1,Tg2,Tg3,Tnoop,J)
+u = zeros(7,1); % 7 is the number of actions
+w = 30;
+u(1) = J + gamma*sum(v.*Td1) -w;
+u(2) = J + gamma*sum(v.*Td2) -w;
+u(3) = J + gamma*sum(v.*Td3) -w;
+u(4) = J + gamma*sum(v.*Tg1) -w;
+u(5) = J + gamma*sum(v.*Tg2) -w;
+u(6) = J + gamma*sum(v.*Tg3) -w;
+u(7) = J + gamma*sum(v.*Tnoop);
+P = findmax3(u);
